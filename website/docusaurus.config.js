@@ -150,6 +150,7 @@ const config = {
           'cypher',
           'docker',
           'csharp',
+          'css',
         ],
       },
       mermaid: {
