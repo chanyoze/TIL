@@ -1,25 +1,41 @@
 import React from 'react';
-import Footer from '@theme-original/DocItem/Footer';
+import Link from '@docusaurus/Link';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
-import styles from './styles.module.css';
+import {useDocMeta} from '@site/src/components/useTilData';
 
-// 각 문서 하단에 "이 페이지의 원본 md 파일 경로"를 작게 표기한다.
-// metadata.source 예: "@site/../vault/회사/종료/.../파일.md" → "vault/회사/종료/.../파일.md"
-export default function FooterWrapper(props) {
+// 글 끝 — 관련 글(같은 태그) · 이 글을 가리키는 글. 태그 · 원문 링크는 글 머리로 옮겼다.
+export default function DocItemFooter() {
   const {metadata} = useDoc();
-  const source = (metadata?.source || '')
-    .replace(/^@site\/\.\.\//, '')
-    .replace(/^@site\//, '');
-
+  const meta = useDocMeta(metadata.permalink);
+  const related = meta?.related || [];
+  const backlinks = meta?.backlinks || [];
+  if (!related.length && !backlinks.length) return null;
   return (
-    <>
-      {source && (
-        <div className={styles.sourcePath} title={source}>
-          <span className={styles.sourceLabel}>📄 원본</span>
-          <code className={styles.sourceCode}>{source}</code>
-        </div>
+    <footer className="til-doc-foot">
+      {related.length > 0 && (
+        <nav aria-label="관련 글">
+          <div className="til-small-head">관련 글 · 같은 태그</div>
+          <ul>
+            {related.map((r) => (
+              <li key={r.permalink}>
+                <Link to={r.permalink}>{r.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
-      <Footer {...props} />
-    </>
+      {backlinks.length > 0 && (
+        <nav aria-label="이 글을 가리키는 글">
+          <div className="til-small-head">이 글을 가리키는 글</div>
+          <ul>
+            {backlinks.map((r) => (
+              <li key={r.permalink}>
+                <Link to={r.permalink}>{r.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </footer>
   );
 }
