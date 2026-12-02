@@ -739,7 +739,7 @@ main[class*='docMainContainer'] > .container { padding-top: 0; }
   .til-color-toggle button { width: 44px; height: 44px; }
   .navbar-sidebar .til-wordmark { margin-left: 8px; }
   .navbar-sidebar__item .menu__link { min-height: 44px; }
-  .til-doc-container { padding: 20px 16px 56px; }
+  .til-doc-container { padding: 20px 0 56px; }
   .markdown { font-size: 16px; line-height: 1.7; }
   .til-doc-title { font-size: 24px; }
   .til-doc-head--til .til-doc-title { font-size: 23px; }
@@ -754,7 +754,8 @@ main[class*='docMainContainer'] > .container { padding-top: 0; }
   .til-search-input { height: 46px; }
   .til-recent__row { grid-template-columns: 1fr; gap: 2px; }
   .til-recent__date { font-size: 12px; }
-  .til-list-page { flex-direction: column; gap: 32px; padding: 20px 16px 56px; }
+  .til-list-page { flex-direction: column; gap: 32px; padding: 20px 0 56px; }
+  .til-row { gap: 4px 12px; }
   .til-list-rail { flex: none; width: 100%; padding-top: 0; }
   .til-row { grid-template-columns: 44px 1fr; }
   .til-rows--wide-date .til-row { grid-template-columns: 1fr; gap: 0; }
