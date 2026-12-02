@@ -1,0 +1,14 @@
+{
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "이 글",
+    "description": "모바일 목차 접힘 상자 이름"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "이전",
+    "description": "글 아래 이전 카드"
+  },
+  "theme.docs.paginator.next": {
+    "message": "다음",
+    "description": "글 아래 다음 카드"
+  }
+}

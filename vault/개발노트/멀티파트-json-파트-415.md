@@ -3,9 +3,7 @@ title: "멀티파트 요청에서 JSON 파트가 415를 내는 이유 (1) — �
 sidebar_label: "멀티파트 JSON 파트 415 (1) 원인과 해결"
 sidebar_position: 7
 tags: [spring, multipart, requestpart, httpmessageconverter, springdoc, git-revert]
-raw:
-  - RAW-DOC:raw/notes/2026-07-30-multipart-json-part-415-조치기록.md
-  - RAW-DOC:raw/notes/2026-08-03-multipart-json-part-415-2차조치.md
+raw: ["RAW-DOC:raw/notes/2026-07-30-multipart-json-part-415-조치기록.md", "RAW-DOC:raw/notes/2026-08-03-multipart-json-part-415-2차조치.md"]
 date: 2026-07-30
 kind: 동결
 ---
