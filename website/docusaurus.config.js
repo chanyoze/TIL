@@ -1,32 +1,57 @@
 // @ts-check
-// `@type` JSDoc annotations allow editor autocompletion and type checking
-// (when paired with `@ts-check`).
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
-import {themes as prismThemes} from 'prism-react-renderer';
 import {createRequire} from 'module';
+import tilPrismTheme from './src/theme/tilPrismTheme.js';
 
-// ESM config에서 require.resolve 사용 (검색 테마 등록용)
 const require = createRequire(import.meta.url);
+const remarkTilShape = require('./plugins/remark-til-shape.js');
 
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
+// 맨 윗단 카테고리 → 아이콘 (sidebarItemsGenerator 에서 customProps 로 넣는다)
+const TOP_ICON = {TIL: 'cal', 회고: 'hist', 개발노트: 'code', 프로젝트: 'folder', 'AI 공부': 'book'};
+
+function countDocs(items) {
+  let n = 0;
+  for (const it of items) {
+    if (it.type === 'doc') n++;
+    else if (it.type === 'category') n += countDocs(it.items);
+  }
+  return n;
+}
+
+// 카테고리마다 글 수 · (맨 윗단은) 아이콘. TIL 은 월 · 날짜를 최신이 위로
+function decorate(items, depth, inTil) {
+  return items.map((it) => {
+    if (it.type !== 'category') return it;
+    const til = inTil || (depth === 0 && it.label === 'TIL');
+    let children = decorate(it.items, depth + 1, til);
+    if (til) children = [...children].reverse();
+    return {
+      ...it,
+      items: children,
+      customProps: {
+        ...(it.customProps || {}),
+        count: countDocs(it.items),
+        ...(depth === 0 && TOP_ICON[it.label] ? {icon: TOP_ICON[it.label]} : {}),
+      },
+    };
+  });
+}
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: '이찬호 노트',
-  tagline: '배운 건 흘려보내지 않기 — 매일의 기술 기록',
+  tagline: '일하며 배운 것을 다시 찾으려고 적는 기술일지',
   favicon: 'img/favicon.png',
 
   future: {
     v4: true,
   },
 
-  // Mermaid 다이어그램 활성화 (```mermaid 코드블록 렌더)
   markdown: {
     mermaid: true,
-    // .md = CommonMark(레거시 일반 마크다운 허용: <br>, {}, <details> 등), .mdx = MDX
+    // .md = CommonMark(레거시 일반 마크다운 허용: <br>, {}, <details> 등), .mdx = MDX(부품 쓰는 글)
     format: 'detect',
-    // 레거시 문서의 깨진 이미지/링크는 빌드 실패 대신 경고만
     hooks: {
       onBrokenMarkdownImages: 'warn',
       onBrokenMarkdownLinks: 'warn',
@@ -52,11 +77,18 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
-          // 단일 볼트(../vault) — 폴더 구조 = 카테고리. 사이드바는 폴더 트리로 자동 생성(옵시디언식).
           path: '../vault',
           routeBasePath: 'docs',
           sidebarPath: './sidebars.js',
-          editUrl: 'https://github.com/chanyoze/TIL/edit/main/vault/',
+          // 「원문(md) 보기」 — GitHub blob 주소
+          editUrl: 'https://github.com/chanyoze/TIL/blob/main/vault/',
+          beforeDefaultRemarkPlugins: [remarkTilShape],
+          async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
+            const items = await defaultSidebarItemsGenerator(args);
+            // 소개(intro)는 `// 고정` 에 따로 둔다
+            const rest = items.filter((it) => !(it.type === 'doc' && it.id === 'intro'));
+            return decorate(rest, 0, false);
+          },
         },
         blog: false,
         theme: {
@@ -66,23 +98,12 @@ const config = {
     ],
   ],
 
-  themes: [
-    // Mermaid 다이어그램 렌더 테마
-    '@docusaurus/theme-mermaid',
-    // 로컬 검색 (서버 없이 빌드 타임 색인, 한국어+영어)
-    [
-      require.resolve('@easyops-cn/docusaurus-search-local'),
-      {
-        hashed: true,
-        language: ['en', 'ko'],
-        indexDocs: true,
-        indexPages: true,
-        docsRouteBasePath: '/docs',
-        highlightSearchTermsOnTargetPage: true,
-        searchResultLimits: 8,
-      },
-    ],
+  plugins: [
+    './plugins/til-index',
+    './plugins/til-head',
   ],
+
+  themes: ['@docusaurus/theme-mermaid'],
 
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
@@ -91,53 +112,56 @@ const config = {
       colorMode: {
         respectPrefersColorScheme: true,
       },
+      docs: {
+        sidebar: {autoCollapseCategories: false},
+      },
       navbar: {
-        title: '이찬호 노트',
-        logo: {
-          alt: '이찬호 노트',
-          src: 'img/mascot.png',
-        },
+        title: '',
         items: [
-          {
-            type: 'docSidebar',
-            sidebarId: 'tutorialSidebar',
-            position: 'left',
-            label: '📒 노트',
-          },
-          {
-            to: '/profile',
-            label: '👤 프로필',
-            position: 'left',
-          },
-          {
-            href: 'https://github.com/chanyoze/TIL',
-            label: 'GitHub',
-            position: 'right',
-          },
+          {to: '/docs/TIL', label: 'TIL', position: 'left', activeBaseRegex: '/docs/TIL'},
+          {to: '/docs/company', label: '회고', position: 'left', activeBaseRegex: '/docs/(company|회사)'},
+          {to: '/docs/devnote', label: '개발노트', position: 'left', activeBaseRegex: '/docs/(devnote|개발노트)'},
+          {to: '/docs/toy', label: '프로젝트', position: 'left', activeBaseRegex: '/docs/(toy|toyProject)'},
+          {to: '/docs/ai-rnd', label: 'AI 공부', position: 'left', activeBaseRegex: '/docs/(ai-rnd|AI)'},
+          {to: '/search', label: '검색', position: 'left', className: 'til-drawer-only'},
+          {type: 'search', position: 'right'},
+          {type: 'custom-widthToggle', position: 'right'},
         ],
       },
       footer: {
-        style: 'dark',
-        links: [
-          {
-            title: '노트',
-            items: [
-              {label: '전체 보기', to: '/docs'},
-              {label: 'TIL', to: '/docs/TIL'},
-            ],
-          },
-          {
-            title: '더보기',
-            items: [
-              {label: 'GitHub', href: 'https://github.com/chanyoze/TIL'},
-            ],
-          },
-        ],
-        copyright: `Copyright © ${new Date().getFullYear()} 이찬호. Built with Docusaurus.`,
+        links: [],
+        copyright: '이찬호 노트',
       },
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        theme: tilPrismTheme,
+        darkTheme: tilPrismTheme,
+        additionalLanguages: [
+          'java',
+          'sql',
+          'bash',
+          'powershell',
+          'groovy',
+          'gradle',
+          'properties',
+          'ini',
+          'diff',
+          'http',
+          'turtle',
+          'cypher',
+          'docker',
+          'csharp',
+          'css',
+        ],
+      },
+      mermaid: {
+        theme: {light: 'neutral', dark: 'dark'},
+        options: {
+          fontFamily: "'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif",
+        },
+      },
+      tableOfContents: {
+        minHeadingLevel: 2,
+        maxHeadingLevel: 3,
       },
     }),
 };
