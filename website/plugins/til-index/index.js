@@ -196,7 +196,8 @@ module.exports = function tilIndexPlugin(context) {
         .filter((d) => d.section && !d.isTil && d.date)
         .sort(byDateDesc)
         .slice(0, 8)
-        .map((d) => ({permalink: d.permalink, title: d.titleShort, date: d.date, section: d.section}));
+        // 시리즈 글은 제목이 "1. …" 으로 시작한다 — 홈 목록에서는 차례 번호를 뗀다
+        .map((d) => ({permalink: d.permalink, title: d.titleShort.replace(/^\d+\.\s+/, ''), date: d.date, section: d.section}));
 
       const sections = SECTIONS.map((s) => ({
         ...s,
