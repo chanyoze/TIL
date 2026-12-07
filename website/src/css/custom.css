@@ -29,13 +29,13 @@
 
   --til-font: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   --til-mono: 'JetBrains Mono', 'D2Coding', monospace;
-  --til-fs-body-article: 18px; --til-lh-article: 1.75;
-  --til-fs-body: 16px;         --til-lh-body: 1.6;
-  --til-fs-h1-post: 32px; --til-fs-h1-til: 30px; --til-fs-h1-list: 30px; --til-fs-h1-404: 26px;
-  --til-fs-h2: 22px; --til-fs-h2-til-item: 18px; --til-fs-h3: 19px; --til-fs-section: 16px;
-  --til-fs-bubble: 24px; --til-fs-lead: 18px; --til-fs-ui: 15px;
-  --til-fs-meta: 14px; --til-fs-small-head: 13px; --til-fs-sidebar: 15px; --til-fs-toc: 14px; --til-fs-code: 14px;
-  --til-fs-xs: 13px; --til-fs-2xs: 12px;
+  --til-fs-body-article: 19px; --til-lh-article: 1.75;
+  --til-fs-body: 17px;         --til-lh-body: 1.6;
+  --til-fs-h1-post: 34px; --til-fs-h1-til: 32px; --til-fs-h1-list: 32px; --til-fs-h1-404: 28px;
+  --til-fs-h2: 23px; --til-fs-h2-til-item: 19px; --til-fs-h3: 20px; --til-fs-section: 17px;
+  --til-fs-bubble: 26px; --til-fs-lead: 19px; --til-fs-ui: 16px;
+  --til-fs-meta: 15px; --til-fs-small-head: 14px; --til-fs-sidebar: 16px; --til-fs-toc: 15px; --til-fs-code: 15px;
+  --til-fs-xs: 14px; --til-fs-2xs: 13px;
   --til-measure: 46em; /* 본문 문단 한 줄 폭 — 한글 약 50자 */
   --til-w-heading: 600; --til-w-strong: 700; --til-w-wordmark: 800;
   --til-ls-heading: -0.02em;
@@ -69,12 +69,12 @@
 /* 아주 넓은 화면(2200~) — 글자 한 단계 더, 홈 · 검색 폭 더 */
 @media (min-width: 2200px) {
   :root {
-    --til-fs-body-article: 19px; --til-fs-body: 17px;
-    --til-fs-h1-post: 34px; --til-fs-h1-til: 32px; --til-fs-h1-list: 32px;
-    --til-fs-h2: 23px; --til-fs-h2-til-item: 19px; --til-fs-h3: 20px; --til-fs-section: 17px;
-    --til-fs-lead: 19px; --til-fs-ui: 16px;
-    --til-fs-meta: 15px; --til-fs-small-head: 14px; --til-fs-sidebar: 16px; --til-fs-toc: 15px; --til-fs-code: 15px;
-    --til-fs-xs: 14px; --til-fs-2xs: 13px;
+    --til-fs-body-article: 20px; --til-fs-body: 18px;
+    --til-fs-h1-post: 36px; --til-fs-h1-til: 34px; --til-fs-h1-list: 34px;
+    --til-fs-h2: 24px; --til-fs-h2-til-item: 20px; --til-fs-h3: 21px; --til-fs-section: 18px;
+    --til-fs-lead: 20px; --til-fs-ui: 17px;
+    --til-fs-meta: 16px; --til-fs-small-head: 15px; --til-fs-sidebar: 17px; --til-fs-toc: 16px; --til-fs-code: 16px;
+    --til-fs-xs: 15px; --til-fs-2xs: 14px;
     --til-home-max: 1600px; --til-home-rail: 360px; --til-search-max: 1440px;
     --til-sidebar-w: 320px; --til-toc-w: 260px;
   }
