@@ -1,0 +1,1 @@
+{ "label": "2026-12-04 수시 접수본 연결순번 불일치", "position": 1.2, "link": {"type": "generated-index", "slug": "/company/2026/conn-sn-mismatch", "description": "협력사 가져오기에서 제출본 · 접수본 연결순번이 1씩 어긋난 문제 — 코드 수정과 데이터 보정"} }
