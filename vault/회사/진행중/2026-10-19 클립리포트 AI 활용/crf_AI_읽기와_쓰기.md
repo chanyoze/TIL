@@ -5,6 +5,7 @@ sidebar_position: 1
 date: 2026-10-20
 kind: 동결
 raw: RAW-DOC:raw/notes/2026-10-20-clipreport-crf-ai-읽기쓰기.md
+source: RAW-DOC:회사/종료/2026-10-19 클립리포트 AI 활용/
 ---
 
 리포트 파일(`.crf`)은 바이너리라서 그동안 디자이너 화면으로만 열어 보고 고칠 수 있었다. 9월에 제조사 라이브러리(ClipReport Generator)로 `.crf` 를 텍스트로 뽑는 도구를 만들었고, 이번에는 한 걸음 더 나가 **"이 도구를 다른 개발자에게 넘기면, 그 사람이 AI 에게 요청해서 리포트를 원하는 대로 고칠 수 있나"** 를 확인했다.
