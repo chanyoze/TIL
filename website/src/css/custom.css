@@ -23,6 +23,9 @@
   --til-hand-line: #3B2F1C;
   --til-mark: #FFE7A3;
   --til-code-hl: #FFF0BF;
+  --til-bad-bg: #FBEDEC; --til-bad-line: #B8323F;
+  --til-good-bg: #E7F3EC; --til-good-line: #19734A;
+  --til-note-bg: #E8EFF9; --til-note-line: #2F62A8;
   --til-sx-keyword: #B3245D; --til-sx-string: #19734A; --til-sx-type: #1B6F7A;
   --til-sx-comment: #6F665B; --til-sx-number: #A24E00; --til-sx-tag: #1B6F7A;
   --til-sx-attr: #8A4B00;    --til-sx-var: #7A3FB8;    --til-sx-plain: #201C18;
@@ -86,6 +89,9 @@
   --til-text: #EFEAE3; --til-text-2: #C2B9AC; --til-text-3: #9A9083;
   --til-accent: #5FC4CC; --til-accent-soft: #173336; --til-accent-2: #F0838C;
   --til-mark: #6B5414; --til-code-hl: #4A3A12;
+  --til-bad-bg: #3A2021; --til-bad-line: #F0838C;
+  --til-good-bg: #1B3024; --til-good-line: #7FD1A0;
+  --til-note-bg: #1C2737; --til-note-line: #8AB4F0;
   --til-sx-keyword: #F28CB1; --til-sx-string: #7FD1A0; --til-sx-type: #5FC4CC;
   --til-sx-comment: #9A9083; --til-sx-number: #F0A35E; --til-sx-tag: #5FC4CC;
   --til-sx-attr: #E5B567;    --til-sx-var: #C3A1F5;    --til-sx-plain: #EFEAE3;
@@ -548,6 +554,40 @@ main[class*='docMainContainer'] > .container { padding-top: 0; }
 .til-mermaid .marker, .til-mermaid marker path { fill: var(--til-text-3) !important; stroke: var(--til-text-3) !important; }
 .til-mermaid .edgeLabel rect, .til-mermaid .edgeLabel p, .til-mermaid .labelBkg { background: var(--til-bg) !important; fill: var(--til-bg) !important; }
 .til-mermaid .cluster rect { fill: var(--til-bg) !important; stroke: var(--til-line) !important; }
+
+/* 도식 칸 색 — 글에서 classDef bad · good · key 로 이름만 달고 색은 여기서(라이트 · 다크). 크게 보기 창도 같이 */
+.til-mermaid .node.bad rect, .til-zoom__svg .node.bad rect { fill: var(--til-bad-bg) !important; stroke: var(--til-bad-line) !important; }
+.til-mermaid .node.good rect, .til-zoom__svg .node.good rect { fill: var(--til-good-bg) !important; stroke: var(--til-good-line) !important; }
+.til-mermaid .node.key rect, .til-zoom__svg .node.key rect { stroke-width: 2.5px !important; }
+.til-mermaid .node.key .nodeLabel, .til-zoom__svg .node.key .nodeLabel { font-weight: 700; }
+.til-zoom__svg .node.bad .nodeLabel, .til-zoom__svg .node.good .nodeLabel { color: var(--til-text) !important; }
+
+/* TIL 항목 새 모양(시범 — 12-14) — 한 줄 결론 · 문제/해결/다음에 상자 · 전/후 카드 · 자세히 접기 */
+.markdown .til-lead { font-size: var(--til-fs-lead); font-weight: 600; line-height: 1.55; margin: 10px 0 14px; color: var(--til-text); }
+.til-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 8px; }
+.til-boxes .alert {
+  margin: 0 !important; padding: 10px 14px; border: 1px solid; box-shadow: none;
+  font-size: var(--til-fs-body); line-height: 1.6; color: var(--til-text);
+}
+.til-boxes .alert p { margin: 0; }
+.til-boxes .alert--danger { background: var(--til-bad-bg); border-color: var(--til-bad-line); --ifm-alert-foreground-color: var(--til-bad-line); }
+.til-boxes .alert--success { background: var(--til-good-bg); border-color: var(--til-good-line); --ifm-alert-foreground-color: var(--til-good-line); }
+.til-boxes .alert--info { background: var(--til-note-bg); border-color: var(--til-note-line); --ifm-alert-foreground-color: var(--til-note-line); }
+.til-boxes .alert [class*='admonitionHeading'] { color: var(--ifm-alert-foreground-color); margin-bottom: 4px; font-size: var(--til-fs-xs); }
+.til-boxes .alert [class*='admonitionHeading'] svg { fill: var(--ifm-alert-foreground-color); stroke: var(--ifm-alert-foreground-color); }
+.til-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 12px; }
+.til-ba__card { border: 1px solid; border-radius: var(--til-radius-m); padding: 12px 16px; }
+.til-ba__card--before { background: var(--til-bad-bg); border-color: var(--til-bad-line); }
+.til-ba__card--after { background: var(--til-good-bg); border-color: var(--til-good-line); }
+.til-ba__label { font-size: var(--til-fs-xs); font-weight: 700; margin: 0 0 6px !important; }
+.til-ba__card--before .til-ba__label { color: var(--til-bad-line); }
+.til-ba__card--after .til-ba__label { color: var(--til-good-line); }
+.til-ba__card dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; font-size: var(--til-fs-body); line-height: 1.6; }
+.til-ba__card dt { color: var(--til-text-3); font-weight: 400; }
+.til-ba__card dd { margin: 0; color: var(--til-text); }
+@media (max-width: 996px) {
+  .til-boxes, .til-ba { grid-template-columns: 1fr; }
+}
 
 /* 크게 보기 창 */
 .til-zoom {
