@@ -36,7 +36,7 @@
   --til-fs-bubble: 26px; --til-fs-lead: 19px; --til-fs-ui: 16px;
   --til-fs-meta: 15px; --til-fs-small-head: 14px; --til-fs-sidebar: 16px; --til-fs-toc: 15px; --til-fs-code: 15px;
   --til-fs-xs: 14px; --til-fs-2xs: 13px;
-  --til-measure: 64em; /* 본문 문단 한 줄 폭 상한 — 한글 약 65자. 이보다 좁은 화면에서는 칸 폭을 따른다 */
+  --til-measure: none; /* 본문 문단 한 줄 폭 — 상한 없이 글 칸 끝까지. 좁게 보기는 글 칸(760px)이 폭을 정한다 */
   --til-w-heading: 600; --til-w-strong: 700; --til-w-wordmark: 800;
   --til-ls-heading: -0.02em;
   --til-space-1: 4px; --til-space-2: 8px; --til-space-3: 12px; --til-space-4: 16px;
@@ -75,7 +75,7 @@
     --til-fs-lead: 20px; --til-fs-ui: 17px;
     --til-fs-meta: 16px; --til-fs-small-head: 15px; --til-fs-sidebar: 17px; --til-fs-toc: 16px; --til-fs-code: 16px;
     --til-fs-xs: 15px; --til-fs-2xs: 14px;
-    --til-home-max: 1600px; --til-home-rail: 360px; --til-search-max: 1440px; --til-measure: 68em;
+    --til-home-max: 1600px; --til-home-rail: 360px; --til-search-max: 1440px;
     --til-sidebar-w: 320px; --til-toc-w: 260px;
   }
 }
@@ -397,7 +397,7 @@ main[class*='docMainContainer'] > .container { padding-top: 0; }
 }
 .markdown h3 { font-size: var(--til-fs-h3); font-weight: 600; margin: 28px 0 8px; }
 .markdown p, .markdown ul, .markdown ol { margin-bottom: 14px; }
-/* 문단 · 목록 · 인용 · 제목은 읽기 폭까지만, 코드 · 표 · mermaid · 첨부는 칸 전체 */
+/* 문단 · 목록 · 인용 · 제목의 한 줄 폭(--til-measure). 지금은 상한 없음 — 코드 · 표 · mermaid · 첨부와 같이 칸 전체 */
 .markdown > p, .markdown > ul, .markdown > ol, .markdown > blockquote, .markdown > details,
 .markdown > h2, .markdown > h3, .markdown > h4 { max-width: var(--til-measure); }
 .markdown blockquote {
