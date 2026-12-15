@@ -1,7 +1,7 @@
 // til-index — 빌드 때 vault 글을 읽어 사이트 곳곳(홈 · 사이드바 · 글 머리 · 목록 · 404 · 검색)이
 // 같이 쓰는 데이터를 만든다. 숫자(글 수 · 월별 수)는 손으로 박지 않고 여기서 센다.
 //
-//   globalData  — 글마다 날짜 · 읽는 시간 · 요약 · 다음에 · 관련 글 · 가리키는 글, TIL 목록, 구역별 수
+//   globalData  — 글마다 날짜 · 요약 · 다음에 · 관련 글 · 가리키는 글, TIL 목록, 구역별 수
 //   search.json — 본문 색인(검색 페이지 · 상단 검색창이 필요할 때만 불러온다)
 const fs = require('fs');
 const path = require('path');
@@ -45,12 +45,6 @@ function toPlain(md) {
     .replace(/[ \t]+/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-}
-
-function readingMinutes(plain) {
-  // 한글 본문 기준 분당 약 500자(공백 빼고)
-  const chars = plain.replace(/\s/g, '').length;
-  return Math.max(1, Math.round(chars / 500));
 }
 
 module.exports = function tilIndexPlugin(context) {
@@ -100,7 +94,6 @@ module.exports = function tilIndexPlugin(context) {
           abs,
           md,
           plain,
-          readMin: readingMinutes(plain),
         };
       });
 
@@ -158,7 +151,6 @@ module.exports = function tilIndexPlugin(context) {
       for (const d of docs) {
         docMeta[d.permalink] = {
           date: d.date,
-          readMin: d.readMin,
           summary: d.summary,
           next: d.next,
           isTil: d.isTil,
