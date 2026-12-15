@@ -5,7 +5,7 @@ import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import Icon from './Icon';
 import {useDocMeta} from './useTilData';
 
-// 글 머리 — 제목 · 메타 줄(날짜 · 읽는 시간 · 태그 · 원문 보기) · 교훈 상자. 인계서 §6-5 · §6-6
+// 글 머리 — 제목 · 메타 줄(날짜 · 태그 · 원문 보기) · 교훈 상자. 인계서 §6-5 · §6-6
 export default function DocHeader() {
   const {metadata, frontMatter} = useDoc();
   const meta = useDocMeta(metadata.permalink) || {};
@@ -25,7 +25,6 @@ export default function DocHeader() {
       </h1>
       <div className="til-doc-meta">
         {meta.date && <span className="til-mono">{meta.date}</span>}
-        {meta.readMin && <span>{meta.readMin}분</span>}
         {tags.length > 0 && (
           <span className="til-doc-meta__tags">
             {tags.map((t) => (
