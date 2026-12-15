@@ -36,7 +36,7 @@
   --til-fs-bubble: 26px; --til-fs-lead: 19px; --til-fs-ui: 16px;
   --til-fs-meta: 15px; --til-fs-small-head: 14px; --til-fs-sidebar: 16px; --til-fs-toc: 15px; --til-fs-code: 15px;
   --til-fs-xs: 14px; --til-fs-2xs: 13px;
-  --til-measure: 46em; /* 본문 문단 한 줄 폭 — 한글 약 50자 */
+  --til-measure: 64em; /* 본문 문단 한 줄 폭 상한 — 한글 약 65자. 이보다 좁은 화면에서는 칸 폭을 따른다 */
   --til-w-heading: 600; --til-w-strong: 700; --til-w-wordmark: 800;
   --til-ls-heading: -0.02em;
   --til-space-1: 4px; --til-space-2: 8px; --til-space-3: 12px; --til-space-4: 16px;
@@ -48,7 +48,7 @@
   --til-navbar-h: 60px;
   --til-sidebar-w: 280px;
   --til-toc-w: 200px;
-  --til-article-max: 1200px;
+  --til-article-max: none; /* 글 칸은 남는 폭을 다 쓰고 목차는 오른쪽 끝(목록 화면 레일과 같은 기준) */
   --til-article-narrow: 760px;
   --til-home-max: 1440px;
   --til-home-rail: 320px;
@@ -75,7 +75,7 @@
     --til-fs-lead: 20px; --til-fs-ui: 17px;
     --til-fs-meta: 16px; --til-fs-small-head: 15px; --til-fs-sidebar: 17px; --til-fs-toc: 16px; --til-fs-code: 16px;
     --til-fs-xs: 15px; --til-fs-2xs: 14px;
-    --til-home-max: 1600px; --til-home-rail: 360px; --til-search-max: 1440px;
+    --til-home-max: 1600px; --til-home-rail: 360px; --til-search-max: 1440px; --til-measure: 68em;
     --til-sidebar-w: 320px; --til-toc-w: 260px;
   }
 }
@@ -341,7 +341,7 @@ mark {
 @media (min-width: 997px) {
   .til-doc-row { flex-wrap: nowrap; margin: 0; }
   .til-doc-col--toc, .til-doc-col { flex: 1 1 auto !important; max-width: var(--til-article-max) !important; min-width: 0; }
-  .til-toc-col { flex: 0 0 var(--til-toc-w) !important; max-width: var(--til-toc-w) !important; padding: 0 0 0 4px; margin-left: 4px; }
+  .til-toc-col { flex: 0 0 var(--til-toc-w) !important; max-width: var(--til-toc-w) !important; padding: 0 24px 0 4px; margin-left: 4px; }
   html[data-width='narrow'] .til-doc-col { max-width: var(--til-article-narrow) !important; }
   main[class*='docMainContainer'] > .container { max-width: none !important; padding: 0 !important; }
 }
