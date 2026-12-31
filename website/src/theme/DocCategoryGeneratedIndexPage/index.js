@@ -132,8 +132,13 @@ export default function DocCategoryGeneratedIndexPage({categoryGeneratedIndex}) 
             <div className="til-rail-block">
               <div className="til-small-head">자주 쓴 태그</div>
               <div className="til-tagcloud">
-                {topTags.map(([t, n]) => (
-                  <button key={t} type="button" className="til-tag-chip til-tag-chip--s" onClick={() => setTag(t)}>
+                {topTags.map(([t]) => (
+                  <button
+                    key={t}
+                    type="button"
+                    className={`til-tag-chip til-tag-chip--s${tag === t ? ' is-on' : ''}`}
+                    aria-pressed={tag === t}
+                    onClick={() => setTag(tag === t ? null : t)}>
                     #{t}
                   </button>
                 ))}
