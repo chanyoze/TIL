@@ -1,5 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
+import Link from '@docusaurus/Link';
 import {useThemeConfig, ErrorCauseBoundary, ThemeClassNames} from '@docusaurus/theme-common';
 import {splitNavbarItems, useNavbarMobileSidebar} from '@docusaurus/theme-common/internal';
 import {useLocation} from '@docusaurus/router';
@@ -10,7 +11,7 @@ import NavbarMobileSidebarToggle from '@theme/Navbar/MobileSidebar/Toggle';
 import NavbarLogo from '@theme/Navbar/Logo';
 import Icon from '@site/src/components/Icon';
 
-// 상단 바 — 왼쪽: 워드마크 · 메뉴 / 오른쪽: 검색 알약 → 폭 전환 → 다크 → (홈만) GitHub. 인계서 §6-1
+// 상단 바 — 왼쪽: 워드마크 · 메뉴 / 오른쪽: 검색 알약(문서) · 모바일 검색 버튼 · 폭 전환 · 다크 · (홈만) GitHub
 function NavbarItems({items}) {
   return (
     <>
@@ -33,7 +34,11 @@ export default function NavbarContent() {
   const [leftItems, rightItems] = splitNavbarItems(items);
   const {pathname} = useLocation();
   const home = useBaseUrl('/');
-  const isHome = pathname === home || pathname === home.replace(/\/$/, '');
+  const search = useBaseUrl('/search');
+  const normPath = pathname.replace(/\/$/, '');
+  const isHome = normPath === home.replace(/\/$/, '');
+  const isSearch = normPath === search.replace(/\/$/, '');
+
   return (
     <div className="navbar__inner">
       <div className={clsx(ThemeClassNames.layout.navbar.containerLeft, 'navbar__items')}>
@@ -45,6 +50,11 @@ export default function NavbarContent() {
       </div>
       <div className={clsx(ThemeClassNames.layout.navbar.containerRight, 'navbar__items navbar__items--right')}>
         <NavbarItems items={rightItems} />
+        {!isSearch && (
+          <Link className="til-icon-btn til-mobile-search" to="/search" aria-label="검색" title="검색">
+            <Icon name="search" size={18} />
+          </Link>
+        )}
         <NavbarColorModeToggle className="til-color-toggle" />
         {isHome && (
           <a className="til-icon-btn til-github" href="https://github.com/chanyoze/TIL" target="_blank" rel="noopener noreferrer" aria-label="GitHub 저장소">
