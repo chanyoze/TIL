@@ -24,6 +24,10 @@
   --til-bg: var(--bg);
   --til-bg-sub: var(--bg-sub);
   --til-bg-elev: var(--bg-elev);
+  --til-home-canvas: #F3F1EC;
+  --til-home-card: #FFFFFF;
+  --til-home-card-sub: #F8F6F2;
+  --til-home-border: #E3DFD6;
   --til-bg-code: var(--code-bg);
   --til-code-border: var(--code-border);
   --til-line: var(--line);
@@ -107,6 +111,10 @@
   --accent-soft: rgba(244, 114, 182, 0.13);
 
   --til-pdf-desk: #0E0F11;
+  --til-home-canvas: #0E0F12;
+  --til-home-card: #16181D;
+  --til-home-card-sub: #1D2027;
+  --til-home-border: #272A33;
   --til-warn: #F59E0B;
   --til-mark: rgba(244, 114, 182, 0.24);
   --til-code-hl: rgba(244, 114, 182, 0.11);
@@ -296,8 +304,7 @@ a.til-section-head__aside:hover { color: var(--til-accent); text-decoration: non
   background: var(--til-bg-sub); object-fit: cover;
 }
 .til-wordmark__name { font-family: var(--til-font); font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
-.til-wordmark__sub { font-family: var(--til-mono); font-size: var(--til-fs-ui); font-weight: 400; color: var(--til-text-2); }
-.til-wordmark__cursor { color: var(--til-text-3); font-weight: 500; }
+.til-wordmark__sub { font-family: var(--til-font); font-size: 16px; font-weight: 500; color: var(--til-text-2); letter-spacing: -0.02em; }
 .til-nav-links { display: flex; align-items: stretch; gap: 20px; margin-left: 24px; height: 100%; }
 .navbar__link {
   position: relative;
@@ -929,58 +936,493 @@ main[class*='docMainContainer'] > .container { padding-top: 0; }
 .til-pdf__sheet canvas { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .18); max-width: none; }
 .til-pdf__error { margin: 0; font-size: var(--til-fs-ui); color: var(--til-text-2); }
 
-/* ── 8. 홈 ───────────────────────────────────────────── */
-.til-home {
-  max-width: var(--til-home-max); margin: 0 auto; padding: 28px 36px 64px;
-  display: grid; grid-template-columns: minmax(520px, 1fr) var(--til-home-rail); gap: 56px;
-  font-size: var(--til-fs-body); line-height: 1.58; width: 100%;
+/* ── 8. 홈 (안 3 · Editorial 3열 한 화면 v23) ─────────────── */
+.til-home-wrap {
+  background: var(--til-home-canvas);
+  display: flex;
+  flex-direction: column;
 }
-.til-greet { gap: 14px; margin-bottom: 10px; align-items: center; }
-.til-greet__text { min-width: 0; }
-.til-greet__sub { margin: 6px 0 0; font-size: var(--til-fs-meta); color: var(--til-text-3); }
-.til-greet__sub b { color: var(--til-text); font-weight: 600; }
-.til-search-input {
-  display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; margin-top: 8px;
-  border: 1px solid var(--til-line-strong); border-radius: var(--til-radius-l); background: var(--til-bg-elev);
+.til-home-wrap ~ .til-footer {
+  background: var(--til-home-canvas);
+  border-top-color: var(--til-home-border);
+  padding: 11px 16px;
+}
+.til-home-shell {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 28px;
+}
+.til-home-canvas {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  flex: 1 1 auto;
+  max-height: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Row 1: 콤팩트 상단 허브 바 */
+.til-hub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.til-hub__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.til-hub__mascot {
+  width: 48px;
+  height: 48px;
+  background: var(--til-home-card);
+  border-color: var(--til-home-border);
+}
+.til-hub__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.til-hub__title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.til-hub__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--til-text);
+}
+.til-hub__total {
+  font-size: 12.5px;
   color: var(--til-text-3);
 }
-.til-search-input:focus-within, .til-search-input--active { border-color: var(--til-accent); }
-.til-search-input input {
-  flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; outline: 0;
-  font: var(--til-fs-body) var(--til-font); color: var(--til-text);
-}
-.til-search-input input::placeholder { color: var(--til-text-3); }
-.til-search-input.is-regex input { font-family: var(--til-mono); }
-
-/* 홈 카테고리 빠른 진입 칩 */
-.til-home-cats {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  margin-top: 12px;
-}
-.til-home-cats__total {
-  font-size: var(--til-fs-xs); color: var(--til-text-3); margin-right: 4px; white-space: nowrap;
+.til-hub__cats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 .til-home-cat {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 30px; padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
   border-radius: var(--til-radius-m);
-  border: 1px solid var(--til-line);
-  background: var(--til-bg-elev);
+  border: 1px solid var(--til-home-border);
+  background: var(--til-home-card);
   color: var(--til-text-2);
-  font-size: var(--til-fs-xs); font-weight: 500;
-  text-decoration: none; white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
   transition: border-color .14s ease, color .14s ease, background .14s ease;
 }
 .til-home-cat:hover {
-  border-color: var(--til-accent); color: var(--til-accent);
-  background: var(--til-accent-soft); text-decoration: none;
+  border-color: var(--til-accent);
+  color: var(--til-accent);
+  background: var(--til-accent-soft);
+  text-decoration: none;
 }
 .til-home-cat__cnt {
-  font-family: var(--til-mono); font-size: var(--til-fs-2xs); color: var(--til-text-3);
+  font-family: var(--til-mono);
+  font-size: 11.5px;
+  color: var(--til-text-3);
 }
 .til-home-cat:hover .til-home-cat__cnt { color: var(--til-accent); }
+.til-hub__search {
+  flex: 0 0 360px;
+  max-width: 100%;
+}
 
-.til-home__section { margin-top: 26px; }
+/* BigSearch (홈 · 404 공용, 드롭다운 프리뷰 + 포커스 라즈베리 포인트) */
+.til-big-search {
+  position: relative;
+  width: 100%;
+}
+.til-search-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 12px 0 13px;
+  border: 1px solid var(--til-home-border);
+  border-radius: var(--til-radius-l);
+  background: var(--til-home-card);
+  color: var(--til-text-3);
+  transition: border-color .14s ease, box-shadow .14s ease;
+}
+.til-search-input__icon {
+  color: var(--til-accent);
+  flex: none;
+}
+.til-search-input:focus-within, .til-search-input--active {
+  border-color: var(--til-accent);
+  box-shadow: 0 0 0 3px var(--til-accent-soft);
+}
+.til-search-input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  outline: 0;
+  font: 14.5px var(--til-font);
+  color: var(--til-text);
+}
+.til-search-input input::placeholder { color: var(--til-text-3); }
+.til-search-input.is-regex input { font-family: var(--til-mono); }
+.til-search-input input::-webkit-search-cancel-button { display: none; }
+.til-search-pop--big {
+  top: 48px;
+  left: 0;
+  right: 0;
+  width: auto;
+  min-width: 340px;
+}
+
+/* Row 2: 최신 TIL 1편 풀폭 스포트라이트 카드 */
+.til-spot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 22px;
+  border-radius: 10px;
+  background: var(--til-home-card);
+  border: 1px solid var(--til-home-border);
+  border-left: 4px solid var(--til-accent);
+  text-decoration: none;
+  color: var(--til-text);
+  transition: border-color .14s ease, box-shadow .14s ease;
+}
+.til-spot:hover {
+  text-decoration: none;
+  color: var(--til-text);
+  border-color: var(--til-line-strong);
+  border-left-color: var(--til-accent);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+.til-spot__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.til-spot__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.til-spot__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--til-accent-soft);
+  color: var(--til-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+.til-spot__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.til-spot__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--til-home-card-sub);
+  border: 1px solid var(--til-home-border);
+  color: var(--til-text-3);
+  font-size: 12px;
+}
+.til-spot__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  color: var(--til-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.til-spot:hover .til-spot__title { color: var(--til-accent); }
+.til-spot__summary {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--til-text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.til-spot__cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--til-accent);
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: var(--til-radius-m);
+  background: var(--til-accent-soft);
+}
+
+/* Row 3: 3열 균등 Bento 카드 */
+.til-bento {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+.til-bento__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: var(--til-home-card);
+  border: 1px solid var(--til-home-border);
+}
+.til-bento__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--til-home-border);
+}
+.til-bento__title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--til-text);
+}
+.til-bento__title::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--til-accent);
+  flex: none;
+}
+.til-bento__more {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--til-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.til-bento__more:hover { text-decoration: underline; color: var(--til-accent); }
+
+.til-bento__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 1열: 최근 TIL 4편 */
+.til-bento__til-item {
+  margin: 0;
+  flex: 1 1 0;
+  display: flex;
+  border-bottom: 1px solid var(--til-line);
+}
+.til-bento__til-item:last-child { border-bottom: 0; }
+.til-bento__til-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 8px;
+  margin: 3px -8px;
+  border-radius: var(--til-radius-m);
+  text-decoration: none;
+  color: var(--til-text);
+  transition: background .12s ease;
+}
+.til-bento__til-link:hover {
+  background: var(--til-home-card-sub);
+  text-decoration: none;
+}
+.til-bento__til-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.til-bento__date {
+  flex: none;
+  font-size: 12.5px;
+  color: var(--til-text-3);
+}
+.til-bento__item-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--til-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.til-bento__til-link:hover .til-bento__item-title { color: var(--til-accent); }
+.til-bento__item-sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--til-text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 2열: 최근 회고 · 노트 5편 */
+.til-bento__note-item {
+  margin: 0;
+  flex: 1 1 0;
+  display: flex;
+  border-bottom: 1px solid var(--til-line);
+}
+.til-bento__note-item:last-child { border-bottom: 0; }
+.til-bento__note-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 8px;
+  margin: 3px -8px;
+  border-radius: var(--til-radius-m);
+  text-decoration: none;
+  color: var(--til-text);
+  transition: background .12s ease;
+}
+.til-bento__note-link:hover {
+  background: var(--til-home-card-sub);
+  text-decoration: none;
+}
+.til-bento__note-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.til-bento__note-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--til-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.til-bento__note-date {
+  font-size: 11.5px;
+  color: var(--til-text-3);
+}
+.til-bento__note-link:hover .til-bento__note-title { color: var(--til-accent); }
+.til-bento__kind {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--til-text-3);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--til-home-card-sub);
+  border: 1px solid var(--til-home-border);
+  white-space: nowrap;
+}
+
+/* 3열: 주요 프로젝트 4개 서브 카드 */
+.til-bento__list--projects {
+  gap: 8px;
+}
+.til-bento__proj-item {
+  margin: 0;
+  flex: 1 1 0;
+  display: flex;
+}
+.til-bento__proj-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--til-home-card-sub);
+  border: 1px solid var(--til-home-border);
+  text-decoration: none;
+  color: var(--til-text);
+  transition: border-color .14s ease, background .14s ease;
+}
+.til-bento__proj-card:hover {
+  border-color: var(--til-line-strong);
+  background: var(--til-home-card);
+  text-decoration: none;
+}
+.til-bento__proj-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--til-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.til-bento__proj-card:hover .til-bento__proj-title { color: var(--til-accent); }
+.til-bento__proj-desc {
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--til-text-3);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 404 등 공용 RecentTils · 태그 칩 스타일 유지 */
 .til-recent { list-style: none; padding: 0; margin: 0; }
 .til-recent__row {
   display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 10px 0;
@@ -1005,18 +1447,6 @@ main[class*='docMainContainer'] > .container { padding-top: 0; }
   padding: 0 6px; border-radius: 3px; background: var(--til-bg-sub);
   border: 1px solid var(--til-line); color: var(--til-text-3);
 }
-.til-notes { list-style: none; padding: 0; margin: 0; }
-.til-notes li {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-  padding: 9px 0; border-bottom: 1px solid var(--til-line); margin: 0;
-}
-.til-notes a { color: var(--til-text); font-size: var(--til-fs-body); font-weight: 500; text-decoration: none; }
-.til-notes a:hover { color: var(--til-accent); text-decoration: none; }
-.til-notes__kind {
-  font-size: var(--til-fs-2xs); color: var(--til-text-3); white-space: nowrap;
-  padding: 1px 7px; border-radius: 4px; background: var(--til-bg-sub); border: 1px solid var(--til-line);
-}
-.til-home__rail { padding-top: 4px; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 .til-rail-block .til-small-head { margin-bottom: 10px; }
 .til-tagcloud { display: flex; flex-wrap: wrap; gap: 6px; }
 /* 일반 태그 칩 — 전부 무채색(회색 표면 + 1px 테두리) 통일 */
@@ -1034,18 +1464,10 @@ main[class*='docMainContainer'] > .container { padding-top: 0; }
   background: var(--til-accent-soft); border-color: var(--til-accent); color: var(--til-accent); font-weight: 600;
 }
 .til-tag-chip--s { padding: 2px 8px; font-size: var(--til-fs-xs); }
-.til-projects { list-style: none; padding: 0; margin: 0; }
-.til-projects li { padding: 9px 0; border-bottom: 1px solid var(--til-line); display: flex; flex-direction: column; gap: 2px; margin: 0; }
-.til-projects a { font-weight: 600; color: var(--til-text); text-decoration: none; }
-.til-projects a:hover { color: var(--til-accent); text-decoration: none; }
-.til-projects span {
-  font-size: var(--til-fs-xs); color: var(--til-text-3); line-height: 1.48;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
 
 /* 바닥글 */
 .til-footer {
-  text-align: center; font-size: var(--til-fs-xs); color: var(--til-text-3); padding: 24px 16px 32px;
+  text-align: center; font-size: var(--til-fs-xs); color: var(--til-text-3); padding: 18px 16px 24px;
   border-top: 1px solid var(--til-line);
 }
 .til-footer a { color: var(--til-text-3); text-decoration: none; }
@@ -1156,12 +1578,23 @@ main[class*='docMainContainer'] > .container { padding-top: 0; }
   .til-mermaid__body { padding: 14px 12px; }
   .til-mermaid__body .docusaurus-mermaid-container svg { min-width: 480px; }
 
-  .til-home { grid-template-columns: 1fr; gap: 36px; padding: 20px 16px 56px; }
-  .til-greet .til-mascot--greet { width: 52px; height: 52px; }
-  .til-greet .til-bubble--title h1 { font-size: 18px; }
-  .til-greet__desc { display: none; }
-  .til-greet__sub { margin-top: 5px; font-size: 13px; }
-  .til-search-input { height: 44px; }
+  /* 모바일 홈 — 1열 스택 + 자연 세로 스크롤 */
+  .til-home-shell { padding: 16px 14px 28px; justify-content: flex-start; }
+  .til-home-canvas { max-height: none; gap: 14px; }
+  .til-hub { flex-direction: column; align-items: stretch; gap: 12px; }
+  .til-hub__mascot { width: 42px; height: 42px; }
+  .til-hub__title { font-size: 17.5px; }
+  .til-hub__search { flex: none; width: 100%; }
+  .til-search-pop--big { min-width: 0; }
+  .til-spot { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 16px; }
+  .til-spot__title { font-size: 17px; white-space: normal; }
+  .til-spot__cta { align-self: flex-end; font-size: 13px; padding: 5px 10px; }
+  .til-bento { grid-template-columns: 1fr; gap: 12px; }
+  .til-bento__card { padding: 14px 15px; }
+  .til-bento__list { justify-content: flex-start; }
+  .til-bento__til-item, .til-bento__note-item { flex: none; }
+  .til-big-search .til-search-pill__kbd { display: none; }
+  .til-search-input { height: 42px; }
   .til-recent__row { grid-template-columns: 1fr; gap: 2px; }
   .til-recent__date { font-size: 12px; }
   .til-list-page { flex-direction: column; gap: 32px; padding: 20px 0 56px; }
