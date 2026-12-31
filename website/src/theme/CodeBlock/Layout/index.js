@@ -68,7 +68,9 @@ export default function CodeBlockLayout({className}) {
     <Container
       as="div"
       className={clsx(className, metadata.className, 'til-code', collapsible && collapsed && 'is-collapsed')}
-      data-lines={lineCount}>
+      data-lines={lineCount}
+      data-code-lang={lang}
+      data-code-title={title || ''}>
       <div className="til-code__bar">
         <Icon name="file" size={14} stroke={2} className="til-code__file-icon" />
         {title ? <span className="til-code__name">{title}</span> : null}

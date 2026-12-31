@@ -205,7 +205,7 @@ module.exports = function tilIndexPlugin(context) {
           if (!fs.existsSync(f)) continue;
           try {
             const j = JSON.parse(fs.readFileSync(f, 'utf8'));
-            const desc = String(j.link?.description || '').split(/ — |\. |\n/)[0].slice(0, 60);
+            const desc = String(j.link?.description || '').split(/ — |\. |\n/)[0].trim();
             projects.push({
               label: String(j.label).replace(/\s*\(.*?\)\s*$/, ''),
               desc,

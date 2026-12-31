@@ -5,22 +5,24 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import BigSearch from '@site/src/components/BigSearch';
 import RecentTils from '@site/src/components/RecentTils';
+import Icon from '@site/src/components/Icon';
 import useTilData from '@site/src/components/useTilData';
 
-// 홈 — 인사 줄 · 큰 검색 · 최근 TIL · 최근 회고 · 노트 / 오른쪽: 태그 · 프로젝트. 인계서 §6-3
+// 홈 — 인사 줄 · 큰 검색 · 카테고리 빠른 진입 · 최근 TIL · 최근 회고 · 노트 / 오른쪽: 태그 · 프로젝트
 export default function Home() {
   const {siteConfig} = useDocusaurusContext();
   const mascot = useBaseUrl('/img/mascot.png');
-  const {tils, notes, tags, projects = []} = useTilData();
+  const {tils, notes, tags, sections = [], projects = []} = useTilData();
   const til = tils.length;
   const last = tils[0]?.date?.slice(5);
+  const totalDocs = sections.reduce((sum, s) => sum + (s.count || 0), 0);
 
   return (
     <Layout title="홈" description={siteConfig.tagline} wrapperClassName="til-home-wrap">
       <main className="til-home">
         <div className="til-home__main">
           <div className="til-bubble-row til-greet">
-            <img src={mascot} alt="" width="76" height="76" className="til-mascot til-mascot--greet" />
+            <img src={mascot} alt="" width="68" height="68" className="til-mascot til-mascot--greet" />
             <div className="til-greet__text">
               <div className="til-bubble til-bubble--title">
                 <h1>오늘은 뭘 배웠나?</h1>
@@ -35,7 +37,21 @@ export default function Home() {
               </p>
             </div>
           </div>
+
           <BigSearch />
+
+          {sections.length > 0 && (
+            <nav className="til-home-cats" aria-label="카테고리 빠른 이동">
+              <span className="til-home-cats__total til-mono">전체 {totalDocs}편</span>
+              {sections.map((s) => (
+                <Link key={s.to} to={s.to} className="til-home-cat">
+                  {s.icon && <Icon name={s.icon} size={14} />}
+                  <span>{s.label}</span>
+                  <span className="til-home-cat__cnt">{s.count}</span>
+                </Link>
+              ))}
+            </nav>
+          )}
 
           <section className="til-home__section">
             <div className="til-section-head til-section-head--strong">
@@ -44,7 +60,7 @@ export default function Home() {
                 전체
               </Link>
             </div>
-            <RecentTils items={tils.slice(0, 6)} />
+            <RecentTils items={tils.slice(0, 4)} />
           </section>
 
           <section className="til-home__section">

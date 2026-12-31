@@ -11,6 +11,7 @@ export default function SearchBar() {
   const history = useHistory();
   const {pathname} = useLocation();
   const searchPath = useBaseUrl('/search');
+  const homePath = useBaseUrl('/');
   const [q, setQ] = useState('');
   const [index, setIndex] = useState(null);
   const [open, setOpen] = useState(false);
@@ -41,8 +42,9 @@ export default function SearchBar() {
   const {results} = useMemo(() => runSearch(index, parsed, {maxSnippets: 1}), [index, parsed]);
   const top = results.slice(0, 6);
 
-  // 검색 화면에서는 알약을 숨긴다(인계서 §6-7)
-  if (pathname.replace(/\/$/, '') === searchPath.replace(/\/$/, '')) return null;
+  // 홈(큰 검색창 있음)과 검색 화면에서는 상단 알약을 숨겨 이중 검색창을 없앤다
+  const normPath = pathname.replace(/\/$/, '');
+  if (normPath === searchPath.replace(/\/$/, '') || normPath === homePath.replace(/\/$/, '')) return null;
 
   const ensureIndex = () => {
     if (!index) loadIndex().then(setIndex);
