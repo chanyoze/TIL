@@ -39,7 +39,7 @@ export default function Home() {
               <img src={mascot} alt="" width="48" height="48" className="til-mascot til-hub__mascot" />
               <div className="til-hub__info">
                 <div className="til-hub__title-row">
-                  <h1 className="til-hub__title">다시 찾으려고 적는 기술 일지</h1>
+                  <h1 className="til-hub__title">TIL · 개발 노트</h1>
                   <span className="til-hub__total til-mono">전체 {totalDocs}편</span>
                 </div>
                 {orderedSections.length > 0 && (
